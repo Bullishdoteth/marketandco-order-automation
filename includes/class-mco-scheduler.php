@@ -77,9 +77,9 @@ class MCO_Scheduler {
 
 		$timestamp = $source->getTimestamp();
 		$dt        = ( new DateTimeImmutable( '@' . $timestamp ) )->setTimezone( $tz );
-		$cutoff    = $dt->setTime( 17, 0, 0 );
-		$days      = ( $dt < $cutoff ) ? 1 : 2;
-		$target    = $dt->modify( '+' . $days . ' day' )->setTime( 0, 0, 0 );
+		$cutoff = $dt->setTime( 23, 0, 0 );
+		$days   = ( $dt < $cutoff ) ? 1 : 2;
+		$target = $dt->modify( '+' . $days . ' day' )->setTime( 0, 0, 0 );
 
 		return $target;
 	}
